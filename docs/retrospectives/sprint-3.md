@@ -1,7 +1,7 @@
-# Sprint 3 Review and Retrospective (DRAFT)
+# Sprint 3 Review and Retrospective
 
 **Sprint:** 3 (October 29 – November 18, 2026) · **Issue:** #27 · **Facilitator:** Baiselaired
-**Status:** Draft prepared 2026-11-16. The team fills in and confirms the sections marked _TBD_ at the review.
+**Status:** Final, 2026-12-05. Prepared by Ibrahimatatri from the sprint's PRs, issues, and trial notes.
 
 ## Sprint 3 deliverable checklist (SWE 380)
 
@@ -13,9 +13,12 @@
 | Final figures and tables from the pipeline | Done | `make pipeline`, `make census` |
 | Complete cited report draft, findings separate from interpretation | Done | `report/final.md` |
 | Threats: dataset bias, measurement error, confounding, missing data, reproducibility, generalizability | Done | `THREATS_TO_VALIDITY.md` |
-| Tagged release | _TBD_ | Tag `v1.0.0` after the integration PR merges |
+| Tagged release | Done | Tag and GitHub release `v1.0.0` (2026-11-27, after #40 merged) |
 | Demonstration plan and presentation materials | Done | `docs/presentation/` |
-| Retrospective with the most important process improvement | This file | — |
+| Retrospective with the most important process improvement | Done | This file |
+| Clean-setup trial by a non-author | Done, failed | Baiselaired on Windows 11 stopped at `make setup` (`docs/evaluation/trial-baiselaired-11_27.md`); make-free commands added to the README |
+| Individual reflections | Done | `docs/reflections/` |
+| Final presentation | Done | Presented by all four members; slides cover context, problem, solution, implementation, findings, conclusion |
 
 ## What happened this sprint (facts)
 - ixmecrash completed four detector categories (#38) on the plugin design from #36.
@@ -32,10 +35,17 @@
 | Validation sheet regenerated for the final detectors | The Sprint 2 sheet's predictions came from retired rules |
 
 ## What went well
-_TBD (team)_
+- `main` was repaired and both detector designs were merged into one (#40), and GitHub Actions now runs the 188 tests on every PR.
+- The study scaled from a 15,000-Skill sample to all 1,612,927 Skills on one laptop, with identical results across two runs.
+- The manual review of 120 Skills (#41) gave real precision and recall numbers instead of a guess, and it changed how we talk about the results (rates are lower bounds).
+- Everyone presented their own section of the final presentation.
 
 ## What did not go well
-_TBD (team)_. Facts to discuss: two implementations of the same issue were built and merged without agreeing on one design; the merge broke `main` and no automated check caught it, because the repository had no CI; validation and the timed experiment did not start.
+- Two implementations of the same issue were built and merged without agreeing on one design. The merge broke `main`, and no automated check caught it because the repository had no CI.
+- The manual validation started late, so there was no time for a second rater (#19); kappa could not be computed.
+- The human-timed PRIV experiment was never run, so Q1 has no human-effort numbers.
+- The setup instructions assumed macOS or Linux. The only clean-setup trial (Windows) failed on `make`, and there was no time to repeat it.
+- Several deliverables were finished close to the deadline.
 
 ## Most important process improvement
-_TBD (team)_. Suggested: agree on one owner and one design per issue before coding starts. (A GitHub Actions workflow that runs the tests on every PR was added in the integration PR, so a broken `main` now shows up immediately.)
+Agree on one owner and one design per issue before coding starts. Most of Sprint 3's lost time came from two designs for the same issue being built and merged separately. (A GitHub Actions workflow that runs the tests on every PR was added in the integration PR, so a broken `main` now shows up immediately.)

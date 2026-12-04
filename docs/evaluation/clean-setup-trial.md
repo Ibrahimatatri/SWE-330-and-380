@@ -4,6 +4,8 @@
 
 Copy this file to `docs/evaluation/trial-<github-username>-<date>.md` and fill it in while you work. Do not ask the code authors for help during the trial; write down every place where you had to guess.
 
+On Windows, `make` is not installed: use the commands in the README section "Without `make`" for steps 3–5 (the first Windows trial stopped there).
+
 ## Machine
 - Operating system and version:
 - CPU / RAM:

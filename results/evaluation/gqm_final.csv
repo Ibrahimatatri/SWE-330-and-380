@@ -8,7 +8,8 @@ Q2 change isolation,regression pass rate after each addition,100% (106 -> 127 ->
 Q2 change isolation,existing test lines that had to change,1 in 4 additions (registered-category list),0,mostly,results/evaluation/extensibility.csv
 Q2 change isolation,dependency-rule violations,0 (two checkers),0,yes,tests/unit/test_architecture.py; tests/unit/test_layer_boundaries.py
 Q3 reproducibility,identical outputs across two runs,13 of 13 sample artifacts; census outcomes identical (1612927 rows),identical,yes,results/evaluation/reproducibility.csv
-Q3 reproducibility,fresh-environment setup (Python 3.15),2 commands; 34 s; 188 tests passed,<= 3 manual steps,yes (non-author trial pending),README Setup and execution
+Q3 reproducibility,fresh-environment setup (Python 3.15),2 commands; 34 s; 188 tests passed (author, macOS),<= 3 manual steps,yes on macOS,README Setup and execution
+Q3 reproducibility,clean-setup trial by a non-author (Windows 11),failed at setup: make not installed; make-free commands added to README; not repeated,success,no,docs/evaluation/trial-baiselaired-11_27.md
 Q4 performance,runtime vs baseline with the same 4 rules,1.46x,<= 2x,yes,results/evaluation/benchmark.csv
 Q4 performance,runtime vs baseline with all 6 plugins,10.48x (280 Skills/s per core),n/a,n/a,results/evaluation/benchmark.csv
 Q4 performance,whole population (1612927 Skills),1473 s with 8 workers (second run; first run 1461 s),n/a,n/a,make census
