@@ -1,6 +1,6 @@
 # SkillGuard: Final Architecture Report (SWE 330, Phase 3)
 
-**Team:** Ibrahimatatri, Baiselaired, ixmecrash, skyr-csc · **Repository:** https://github.com/Ibrahimatatri/SWE-330-and-380 · **Date:** November 2026
+**Team:** Ibrahimatatri, Baiselaired, ixmecrash, skyr-csc · **Repository:** https://github.com/Ibrahimatatri/SWE-330-and-380 · **Date:** December 2026 · **Release:** `v1.0.0`
 
 ## 1. Executive summary
 
@@ -94,6 +94,7 @@ Full views: `docs/architecture/README.md`. Decisions: `docs/decisions/` (ADR-000
 | Q2 | Dependency-rule violations | 0 (two independent checkers) |
 | Q3 | Identical outputs across two runs | 13 of 13 sample artifacts byte-identical; census outcomes for all 1,612,927 Skills identical across two runs |
 | Q3 | Fresh-environment setup (Python 3.15) | `pip install -e ".[dev,analysis]"` then `pytest`: 2 commands, 34 s, all 188 tests passed, no manual fixes |
+| Q3 | Clean-setup trial by a non-author (Baiselaired, Windows 11, Python 3.13.7) | Failed: clone and dataset download worked, but the instructions used `make`, which Windows does not have (`docs/evaluation/trial-baiselaired-11_27.md`). We added make-free commands to the README; the trial was not repeated |
 | Q4 | Runtime vs baseline, same 4 rules | 1.46× |
 | Q4 | Runtime vs baseline, all 6 plugins (18 rules) | 10.48× (280 Skills/s per core) |
 | Q4 | Whole population (1,612,927 Skills), 8 workers | about 24.5 minutes (1,473 s) with 8 worker processes on an 8-core laptop |
@@ -114,7 +115,7 @@ Full views: `docs/architecture/README.md`. Decisions: `docs/decisions/` (ADR-000
 - The extensibility evidence is AI-assisted code, so it says little about human effort.
 - The first and later additions differ (a learning effect).
 - Performance was measured on one laptop.
-- No clean-setup trial by a non-author has been run yet.
+- The one clean-setup trial by a non-author (Windows 11) failed because the instructions relied on `make`. The README now has make-free commands, but nobody has rerun the trial.
 - The manual validation has one reviewer so far, and the review was not blind.
 - See `THREATS_TO_VALIDITY.md` §8.
 
@@ -129,7 +130,7 @@ Full views: `docs/architecture/README.md`. Decisions: `docs/decisions/` (ADR-000
 
 - That the design reduces human implementation time.
 - That SkillGuard finds most capabilities: recall is 0.23–0.71 by category.
-- That results reproduce on other machines and operating systems; the non-author trial is pending.
+- That results reproduce on other machines and operating systems. The non-author trial on Windows failed at setup (no `make`), which shows our setup instructions assumed macOS or Linux.
 
 ## 10. Trade-offs and limitations
 
@@ -146,10 +147,11 @@ Full views: `docs/architecture/README.md`. Decisions: `docs/decisions/` (ADR-000
 2. A conformance test is only as good as what it parses: ours passed on a broken `main` until it learned absolute imports.
 3. Continuous integration would have caught the broken merge in minutes; we added it.
 4. Measuring real extensions (#38) gave stronger evidence than the planned pilot.
+5. "Works on my machine" is not reproducibility: the first trial by someone else failed on a tool (`make`) we never thought of as a dependency.
 
 ## 12. Future work
 
-- Run the human-timed PRIV experiment, and the clean-setup trial by a non-author.
+- Run the human-timed PRIV experiment, and repeat the clean-setup trial on Windows with the make-free commands.
 - Add a front-matter rule for permission grants.
 - Report one finding per shell block instead of one per line.
 - Add a second rater to the validation and use the labels to raise recall, starting with file changes and network access.
@@ -157,11 +159,11 @@ Full views: `docs/architecture/README.md`. Decisions: `docs/decisions/` (ADR-000
 ## 13. Individual contributions
 
 - **Ibrahimatatri:** Phase 1 proposal; repository setup and documentation; Sprint 1 baseline; Sprint 2 dataset pipeline and analysis; Phase 3 integration and repair of `main`, census, evaluation, validation scoring, reports, and presentation template (AI-assisted, logged).
-- **Baiselaired:** architecture lead and reviewer of every pull request; shaped the scope through review; merged the team's PRs; elicitation interview log.
-- **ixmecrash:** the final detector architecture (#36: domain, parsing, plugin interface, pipeline, input checks, 106 tests); four detector categories (#38); code reading guide.
-- **skyr-csc:** user persona; review of #36 and #39; first inspection of the dataset with Baiselaired; manual validation of 120 Skills (#41).
+- **Baiselaired:** architecture lead and reviewer of every pull request; shaped the scope through review; merged the team's PRs; elicitation interview log; clean-setup trial on Windows; problem section of the final presentation.
+- **ixmecrash:** the final detector architecture (#36: domain, parsing, plugin interface, pipeline, input checks, 106 tests); four detector categories (#38); code reading guide; context section of the final presentation.
+- **skyr-csc:** user persona; review of #36 and #39; first inspection of the dataset with Baiselaired; manual validation of 120 Skills (#41) and its analysis; findings section of the final presentation.
 
-*(Each member should confirm or edit their line.)*
+Individual reflections: `docs/reflections/`.
 
 ## 14. References
 

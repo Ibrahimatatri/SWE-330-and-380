@@ -54,6 +54,22 @@ make pipeline DB=/path/to/agent_skills_release.db   # sample results, about 4 mi
 make census DB=/path/to/agent_skills_release.db     # whole population, about 25 minutes on 8 cores
 ```
 
+**Without `make` (for example on Windows, where `make` is not installed by default).** The clean-setup trial on Windows 11 stopped at `make setup` (`docs/evaluation/trial-baiselaired-11_27.md`). These commands do the same as the `make` targets:
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate                       # macOS/Linux: source .venv/bin/activate
+python -m pip install -e ".[dev,analysis]"   # = make setup
+python -m pytest -q                          # = make test
+python -m skillguard scan-file docs/presentation/demo/SKILL.md --text
+# = make pipeline, in this order:
+python -m skillguard index --db /path/to/agent_skills_release.db
+python -m skillguard sample --db /path/to/agent_skills_release.db --per-group 5000
+python -m skillguard scan-sample
+python -m skillguard analyze
+python -m skillguard annotation-sample
+```
+
 | Output | Contents |
 |---|---|
 | `results/census/*.csv`, `figures/prevalence_by_reuse_census.png` | Final results on all 1,612,927 filtered Skills |

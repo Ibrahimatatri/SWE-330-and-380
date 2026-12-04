@@ -38,7 +38,7 @@
 | Threat | Mitigation | Status / evidence |
 |---|---|---|
 | The release is large (44 GB) and slow to obtain | Fixed snapshot (v1.0.0, CC-BY-4.0); Zenodo record, size, and MD5 pinned in `DATA_DICTIONARY.md`; the sample is drawn deterministically from the release | MD5 verified 2026-10-26 |
-| Environment drift | Minimum dependency versions in `pyproject.toml`; setup tested in a fresh Python 3.15 environment; a non-author trial is the last step | Clean setup by a non-author pending (#28) |
+| Environment drift | Minimum dependency versions in `pyproject.toml`; setup tested in a fresh Python 3.15 environment; a non-author trial is the last step | One non-author trial (Windows 11) failed at `make setup`; make-free commands added to the README, trial not repeated (#28) |
 | Nondeterministic output (worker timing, floating point) | Sorted rows, fixed-precision CSVs, hash-ordered sample; census rows sorted before writing | `results/evaluation/reproducibility.csv` |
 
 ## 6. Ethics and privacy
@@ -53,4 +53,4 @@ That a flagged Skill is unsafe or malicious; that an instruction was ever execut
 | The extensibility evidence comes from detectors written with AI assistance (disclosed in #36 and #38), so effort and time do not reflect a typical human | Structural metrics (files, modules, core changes, edit sites) are reported as primary; time is reported only from the human-timed PRIV experiment | Timed experiment pending (ixmecrash) |
 | Learning effect: the first detector built the shared rule engine, later ones reused it | Report the first addition separately from the next three | `results/evaluation/extensibility.csv` |
 | Performance measured on one laptop | Hardware recorded; medians of repeated runs | `results/evaluation/benchmark.csv` |
-| Few clean-setup trials | Report as qualitative evidence with trial notes | — |
+| Few clean-setup trials | Report as qualitative evidence with trial notes | Only one trial, and it failed (`docs/evaluation/trial-baiselaired-11_27.md`) |
