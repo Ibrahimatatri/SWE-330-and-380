@@ -17,10 +17,22 @@
 - **Communication:** the phase reports, the PR descriptions, and the slides for the solution and implementation sections.
 
 ## What I learned
-- _(Write in your own words. Starting points: why "flagged more" was mostly length; how a single merge broke `main` and why CI matters; the difference between precision and recall once Skylar's review came in.)_
+- **"Flagged more" doesn't mean "riskier."** At first the census looked like a clear answer: widely reused Skills were flagged more often. Then we checked length, and most of the difference went away, because reused Skills are just longer files. Now I always ask what else could explain a result before I believe it. Only installs, network, and credentials stayed higher, and that turned out to be the real finding.
+- **Precision and recall tell different stories.** Before Skylar's review I only knew that our flags looked reasonable. Her review showed that the flags were usually right but the tool missed a lot, especially file changes written in plain English. I learned that a rule-based tool can be very explainable and still undercount, so our census numbers are lower bounds, not exact rates.
+- **One merge can break everything.** After #36 merged, `main` couldn't even install, and nothing warned us because we had no CI. Fixing it took a big part of Sprint 3. I learned that tests only help if they run on every PR, which is why I added GitHub Actions.
+- **Architecture is something you can measure.** With GQM I could check the plugin design against Zaid's real detector commits instead of just saying it was "extensible." The answer was "mostly," not a clean yes, and I think that honest answer was more useful.
+- **Teamwork.** Our two designs for #15 clashed because nobody agreed on one first. As the Product Owner I should have caught that earlier.
 
 ## What I would do differently
-- _(Your own words. Starting points: agree on one design per issue before two people build it; explain larger changes to the team before pushing them; start the manual validation in Sprint 2.)_
+- Agree on one owner and one design for each issue before anyone starts coding, so two people don't build the same thing in different ways.
+- Explain big changes to the team before I push them. My integration PR (#40) was very large, and it was hard for others to review and follow.
+- Start the manual validation in Sprint 2 instead of Sprint 3. Then we would have had time for a second rater and a kappa score.
+- Test the setup on Windows early. Seth's trial failed only because we assumed everyone had `make`.
 
 ## How I used AI tools
-- _(Your own words; must match `ai-use-log.md`. Claude Code helped write code, run the analysis, and draft documents. I reviewed the changes, re-ran the tests, and checked every reported number against the generated files. I made all commits myself.)_
+I used Claude Code throughout the project, and every use is in `ai-use-log.md`. It helped me write and fix code, run the census and the analysis, score the validation, and draft the reports, slides, and PR descriptions. I didn't accept its output blindly:
+- I re-ran the tests after each change.
+- I checked every number in the reports against the generated CSV files.
+- I corrected claims that were wrong or went too far, for example changing Q1 from "Yes" to "Mostly" and fixing a wrong example in the error analysis.
+
+I wrote and pushed all the commits myself. The part I trusted least was anything that sounded confident without a file behind it, so the rule I followed was: no number in a report unless it comes from a file.
