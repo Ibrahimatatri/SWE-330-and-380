@@ -65,7 +65,7 @@ The census rates are therefore lower bounds.
 | Reproduction instructions | Done | README "Setup and execution", including commands without `make`; `data/README.md` for the dataset |
 | Clean-setup trial by a non-author | Done, failed | `docs/evaluation/trial-baiselaired-11_27.md`: Windows 11 stopped at `make setup`. The README now gives make-free commands. |
 | Sprint 3 review and retrospective, with the most important improvement | Done | `docs/retrospectives/sprint-3.md` |
-| Individual reflections | See below | `docs/reflections/` |
+| Individual reflections | Done | `docs/reflections/`: Ibrahimatatri, baiselaired, ixmecrash, and skyr-csc |
 | Responsible AI log | Done | `ai-use-log.md` |
 | License and data terms | Done | `LICENSE` (MIT); GitSkills is CC-BY-4.0 and not redistributed |
 
@@ -74,7 +74,6 @@ The census rates are therefore lower bounds.
 - **Second rater (#19).** Only one person reviewed the 120 Skills, and the review was not blind, so there is no kappa. The reports state this.
 - **Human-timed PRIV experiment.** Not run, so Q1 has no data on human implementation time.
 - **Clean-setup trial rerun.** The Windows trial failed and was not repeated after the README fix.
-- **Reflections.** Reflections from ixmecrash and the remaining sections of Ibrahimatatri's are to be added by each member in their own words.
 
 ## How to run it
 
