@@ -64,4 +64,3 @@ I used ChatGPT and Codex for explanations, planning, code, tests, documentation,
 Thank you, Ibrahim, Seth, and Skylar, for your hard work and support. This semester brought more stress and personal struggles than I knew how to explain, and I often felt overwhelmed. The ways you stepped in and helped meant more to me than I was able to show at the time.
 
 I know we had our differences, and I’m sorry for the times I fell behind or left you carrying more of the work. I understand that could be frustrating, and I take responsibility for my part. I’m grateful I got to work with you, and I hope we get another chance to build something great together. I wish you all the best. Happy holidays.
-
